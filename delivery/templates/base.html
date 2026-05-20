@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delivery System</title>
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+
+    {% if user.is_authenticated %}
+        <a href="/add/">Add Delivery</a>
+        <a href="/accounts/logout/">Logout</a>
+    {% else %}
+        <a href="/accounts/login/">Login</a>
+        <a href="/accounts/register/">Register</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

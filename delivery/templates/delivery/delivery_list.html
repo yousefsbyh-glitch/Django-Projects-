@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Delivery List</h1>
+<p><a href="{% url 'delivery_create' %}">Add New Delivery</a></p>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Name</th>
+        <th>Customer Number</th>
+        <th>Phone</th>
+        <th>Details</th>
+    </tr>
+    {% for delivery in deliveries %}
+    <tr>
+        <td>{{ delivery.name }}</td>
+        <td>{{ delivery.customer_number }}</td>
+        <td>{{ delivery.phone }}</td>
+        <td><a href="{% url 'delivery_detail' delivery.pk %}">View</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No deliveries available</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

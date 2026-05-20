@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Customer Detail</h1>
+<p><strong>Name:</strong> {{ customer.name }}</p>
+<p><strong>Email:</strong> {{ customer.email }}</p>
+<p><strong>Phone:</strong> {{ customer.phone }}</p>
+<p><strong>Address:</strong> {{ customer.address }}</p>
+<p>
+    <a href="{% url 'customer_update' customer.pk %}">Edit</a> |
+    <a href="{% url 'customer_delete' customer.pk %}">Delete</a> |
+    <a href="{% url 'customer_list' %}">Back to list</a>
+</p>
+{% endblock %}

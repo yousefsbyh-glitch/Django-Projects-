@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Delivery Detail</h1>
+<p><strong>Name:</strong> {{ delivery.name }}</p>
+<p><strong>Address:</strong> {{ delivery.address }}</p>
+<p><strong>Customer Number:</strong> {{ delivery.customer_number }}</p>
+<p><strong>Phone:</strong> {{ delivery.phone }}</p>
+<p>
+    <a href="{% url 'delivery_update' delivery.pk %}">Edit</a> |
+    <a href="{% url 'delivery_delete' delivery.pk %}">Delete</a> |
+    <a href="{% url 'delivery_list' %}">Back to list</a>
+</p>
+{% endblock %}
